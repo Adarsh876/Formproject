@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container">
+
+    <!-- Messages -->
+    <div class="d-flex justify-content-center">
+        <div class="w-50">
+            {% for msg in messages %}
+            <div class="alert alert-danger text-center py-2 mb-2">
+                {{ msg }}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <h2 class="text-center mb-4 fw-bold">User Registration</h2>
+
+    <div class="card shadow-lg">
+    <div class="row g-0">
+
+        <!-- Left Image Section -->
+        <div class="col-md-5 d-none d-md-block" style="height:500px;">
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f"
+                 class="w-100 h-100 rounded-start"
+                 style="object-fit: cover;"
+                 alt="Signup Image">
+        </div>
+
+        <!-- Right Form Section -->
+        <div class="d-flex justify-content-center align-items-center col-md-7 p-4">
+
+            <form class="w-100" action="{% url 'useradd' %}" method="post">
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <input type="text" class="form-control" placeholder="First name" name="first_name">
+                </div>
+
+                <div class="mb-3">
+                    <input type="text" class="form-control" placeholder="Last name" name="last_name">
+                </div>
+
+                <div class="mb-3">
+                    <input type="text" class="form-control" placeholder="Username" name="username">
+                </div>
+
+                <div class="mb-3">
+                    <input type="email" class="form-control" placeholder="Email address" name="email">
+                </div>
+
+                <div class="mb-3">
+                    <input type="password" class="form-control" placeholder="Password" name="password">
+                </div>
+
+                <div class="mb-3">
+                    <input type="password" class="form-control" placeholder="Confirm Password" name="cpassword">
+                </div>
+
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-success">Submit</button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+</div>
+
+{% endblock %}

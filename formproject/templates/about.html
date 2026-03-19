@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="text-center">
+        {% for msg in messages %}
+        <h1 class="mb-3">{{ msg }}</h1>
+        {% endfor %}
+    </div>
+
+    <div class="card shadow p-4 mt-4">
+
+        <h3 class="mb-5">About Our Website</h3>
+
+        <p>
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Enim vel optio suscipit nisi illum commodi officiis, quidem dolore officia recusandae eos sequi voluptates, architecto dolorem. Neque officia itaque hic pariatur.
+        </p>
+
+        <p>
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Sit cupiditate iste accusantium aut ea reprehenderit laboriosam perspiciatis laborum officia vel ut modi molestiae id, et reiciendis accusamus atque iure fugit.
+        </p>
+
+        <p>
+            Lorem ipsum, dolor sit amet consectetur adipisicing elit. Hic ratione porro ut voluptatibus sit nostrum consectetur aperiam repellendus architecto odit praesentium numquam, voluptate illum omnis eaque, provident amet veritatis officia.
+        </p>
+
+    </div>
+
+    <div class="text-center mt-4">
+        <a href="{% url 'logout' %}" class="btn btn-danger">Logout</a>
+    </div>
+
+</div>
+
+{% endblock %}

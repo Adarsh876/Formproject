@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+
+
+
+<div class="container d-flex flex-column justify-content-center align-items-center" style="min-height:75vh;">
+    <div class="d-flex justify-content-center">
+        <div class="w-100">
+            {% for msg in messages %}
+            <div class="alert alert-danger text-center py-2 mb-2">
+                {{ msg }}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    <div class="card shadow-lg" style="max-width:800px; width:100%;">
+        <div class="row g-0">
+
+            <!-- Left Image Section -->
+            <div class="col-md-5 d-none d-md-block">
+                <img src="https://images.unsplash.com/photo-1556157382-97eda2d62296"
+                    class="img-fluid h-100 w-100 rounded-start" style="object-fit:cover;" alt="login image">
+            </div>
+
+            <!-- Right Form Section -->
+            <div class="col-md-7">
+                <div class="card-body p-4">
+
+                    <h3 class="text-center mb-4 fw-bold">User Login</h3>
+
+                    <form action="{% url 'userlogin' %}" method="post">
+                        {% csrf_token %}
+
+                        <div class="mb-3">
+                            <input type="text" class="form-control" placeholder="Username" name="username">
+                        </div>
+
+                        <div class="mb-3">
+                            <input type="password" class="form-control" placeholder="Password" name="password">
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                Login
+                            </button>
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+
+
+{% endblock %}
